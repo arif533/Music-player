@@ -1,6 +1,8 @@
 package com.arif.musicplayer;
 
 import android.app.Activity;
+import android.Manifest;
+import android.content.pm.PackageManager;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
@@ -46,6 +48,9 @@ public class MainActivity extends Activity {
         getWindow().setNavigationBarColor(Color.rgb(12, 16, 24));
         loadLibrary();
         buildScreen();
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 52);
+        }
         IntentFilter filter = new IntentFilter("com.arif.musicplayer.STATE");
         if (Build.VERSION.SDK_INT >= 33) registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED);
         else registerReceiver(receiver, filter);
