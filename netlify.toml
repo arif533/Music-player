@@ -1,0 +1,8 @@
+[build]
+  command = "node make-list.js"
+  publish = "."
+
+[[headers]]
+  for = "/songs.json"
+  [headers.values]
+    Cache-Control = "no-cache"
